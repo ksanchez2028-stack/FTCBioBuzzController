@@ -12,9 +12,16 @@ public class TestBench {
     public void init(HardwareMap hwmap) {
         touchSensor = hwmap.get(DigitalChannel.class, "touch_sensor");
         touchSensor.setMode(DigitalChannel.Mode.INPUT);
+
+        motor = hwmap.get(DcMotor.class, "motor");
+        motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     public boolean isTouchSensorPressed() {
         return !touchSensor.getState();
+    }
+
+    public void setMotorSpeed(double speed) {
+        motor.setPower(speed);
     }
 }
